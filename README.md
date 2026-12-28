@@ -20,7 +20,8 @@ The system computes subtotal, discount, net total and change automatically. It c
 - Receipt popup after each sale
 - Shift summary and CSV export
 - Alerts for invalid quantity, no items and insufficient cash
-
+- Manage products (add, edit, delete), saved in the browser
+- Date and time on receipts
 ## How to Run
 
 1. Open the folder in VS Code.
