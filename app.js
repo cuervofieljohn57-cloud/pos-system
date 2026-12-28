@@ -1,6 +1,6 @@
 // Mga cashier (pwede usbon)
 const cashiers = [
-  new Cashier("ID-101", "1234", "Juan Dela Cruz"),
+  new Cashier("ID-101", "1234", "Fiel John Cuervo"),
   new Cashier("ID-102", "5678", "Maria Santos"),
 ];
 
