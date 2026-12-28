@@ -164,3 +164,11 @@ dialog button {
 pre {
   font-size: 14px;
 }
+/* Pula nga Logout */
+button.logout {
+  border-color: #d93025;
+  color: #d93025;
+}
+button.logout:hover:not(:disabled) {
+  background-color: #fdecea;
+}

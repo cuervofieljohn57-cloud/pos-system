@@ -16,5 +16,6 @@ const products = [
 const tracker = new SalesTracker();
 const checkoutFrame = new CheckoutFrame(products, tracker);
 const loginFrame = new LoginFrame(cashiers);
+const productFrame = new ProductFrame(products);
 
 loginFrame.show();

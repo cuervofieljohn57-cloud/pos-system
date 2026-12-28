@@ -22,9 +22,10 @@ class CheckoutFrame {
     document.getElementById("app").innerHTML = `
       <header>
         <h2>Cashier: ${cashier.name} (${cashier.id})</h2>
+                <button onclick="productFrame.show()">Manage products</button>
         <button onclick="tracker.showSummary()">Shift summary</button>
         <button onclick="tracker.exportCSV()">Export CSV</button>
-        <button onclick="loginFrame.show()">Logout</button>
+                <button class="logout" onclick="loginFrame.show()">Logout</button>
       </header>
       <main>
         <div class="panel"><h3>Products</h3>${rows}</div>
@@ -38,7 +39,7 @@ class CheckoutFrame {
           <div class="row"><span>Subtotal</span><b id="lblSubtotal">0.00</b></div>
           <div class="row"><span>Discount</span><b id="lblDiscount">0.00</b></div>
           <div class="row net"><span>Net total</span><b id="lblNet">0.00</b></div>
-          <input id="txtCash" placeholder="Cash received" oninput="checkoutFrame.setText('lblChange', '0.00')">
+                   <input id="txtCash" placeholder="Cash received" oninput="checkoutFrame.clearTotals()">
           <div class="row"><span>Change</span><b id="lblChange">0.00</b></div>
           <button onclick="checkoutFrame.computeTotal()">Compute total</button>
           <button class="main" onclick="checkoutFrame.completeSale()">Complete sale</button>
@@ -71,9 +72,22 @@ class CheckoutFrame {
   }
 
   clearTotals() {
-    for (let id of ["lblSubtotal", "lblDiscount", "lblNet", "lblChange"]) {
-      this.setText(id, "0.00");
+    let subtotal = 0;
+    for (let p of this.products) {
+      if (!document.getElementById("chk" + p.id).checked) continue;
+      let qty = Number(document.getElementById("qty" + p.id).value);
+      if (Number.isInteger(qty) && qty > 0) subtotal += p.price * qty;
     }
+
+    let discount = subtotal * Number(document.getElementById("discount").value);
+    let net = Math.round((subtotal - discount) * 100) / 100;
+    let cash = Number(document.getElementById("txtCash").value);
+    let change = subtotal > 0 && cash >= net ? cash - net : 0;
+
+    this.setText("lblSubtotal", subtotal.toFixed(2));
+    this.setText("lblDiscount", discount.toFixed(2));
+    this.setText("lblNet", net.toFixed(2));
+    this.setText("lblChange", change.toFixed(2));
   }
 
   computeTotal() {
