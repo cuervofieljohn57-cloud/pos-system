@@ -41,7 +41,7 @@ class CheckoutFrame {
           <div class="row net"><span>Net total</span><b id="lblNet">0.00</b></div>
                    <input id="txtCash" placeholder="Cash received" oninput="checkoutFrame.clearTotals()">
           <div class="row"><span>Change</span><b id="lblChange">0.00</b></div>
-          <button onclick="checkoutFrame.computeTotal()">Compute total</button>
+          
           <button class="main" onclick="checkoutFrame.completeSale()">Complete sale</button>
           <button onclick="checkoutFrame.show()">Clear / New customer</button>
         </div>

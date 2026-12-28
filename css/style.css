@@ -172,3 +172,41 @@ button.logout {
 button.logout:hover:not(:disabled) {
   background-color: #fdecea;
 }
+/* Para sa phone */
+@media (max-width: 600px) {
+  header {
+    padding: 12px;
+  }
+  header h2 {
+    flex: 100%;
+    font-size: 17px;
+  }
+  header button {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  main {
+    padding: 12px;
+    gap: 12px;
+  }
+  .panel {
+    flex: 100%;
+    min-width: 0;
+    padding: 14px;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  .row input[id^="name"],
+  #newName {
+    width: 100%;
+  }
+  dialog {
+    width: 92%;
+  }
+  pre {
+    font-size: 12px;
+    white-space: pre-wrap;
+  }
+}
